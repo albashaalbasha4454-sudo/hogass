@@ -1,0 +1,6 @@
+{
+  "name": "الديوان والمنام",
+  "description": "منصة إبداعية وتنظيمية متكاملة تجمع بين تدوين القصائد، التخطيط اليومي، تتبع النوم، وإدارة الملفات مع مزامنة سحابية وبحث شامل.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "Poem": {
+      "title": "Poem",
+      "description": "An Arabic poem or piece of creative writing.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "author": { "type": "string" },
+        "content": { "type": "string" },
+        "type": { "type": "string", "enum": ["traditional", "free"] },
+        "tags": { "type": "array" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" },
+        "version": { "type": "number" },
+        "ownerId": { "type": "string" }
+      },
+      "required": ["title", "content", "type", "createdAt", "updatedAt", "version", "ownerId"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "A daily task or scheduled item.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "completed": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "relatedPoemId": { "type": "string" },
+        "tags": { "type": "array" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" },
+        "version": { "type": "number" },
+        "ownerId": { "type": "string" }
+      },
+      "required": ["title", "date", "priority", "completed", "ownerId", "createdAt", "updatedAt", "version"]
+    },
+    "SleepRecord": {
+      "title": "Sleep Record",
+      "description": "Record of sleep duration and quality.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string" },
+        "hours": { "type": "number" },
+        "quality": { "type": "number" },
+        "notes": { "type": "string" },
+        "tags": { "type": "array" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" },
+        "version": { "type": "number" },
+        "ownerId": { "type": "string" }
+      },
+      "required": ["date", "hours", "quality", "ownerId", "createdAt", "updatedAt", "version"]
+    },
+    "FileEntry": {
+      "title": "File Entry",
+      "description": "Metadata for a file or folder in the file manager.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["file", "folder"] },
+        "parentId": { "type": "string" },
+        "size": { "type": "number" },
+        "mimeType": { "type": "string" },
+        "url": { "type": "string" },
+        "tags": { "type": "array" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" },
+        "version": { "type": "number" },
+        "ownerId": { "type": "string" }
+      },
+      "required": ["name", "type", "createdAt", "ownerId", "updatedAt", "version"]
+    }
+  },
+  "firestore": {
+    "poems/{poemId}": {
+      "schema": "Poem",
+      "description": "Collection of creative poems."
+    },
+    "tasks/{taskId}": {
+      "schema": "Task",
+      "description": "User daily tasks."
+    },
+    "sleep_records/{recordId}": {
+      "schema": "SleepRecord",
+      "description": "Historical record of sleep data."
+    },
+    "files/{fileId}": {
+      "schema": "FileEntry",
+      "description": "User files metadata."
+    }
+  }
+}
